@@ -1,0 +1,52 @@
+<div class="container mt">
+  <div class="row">
+    <div class="col-md-6">
+      <h1 class="text-center">CREATE ACCOUNT</h1>
+      <form [formGroup]="validateForm" (ngSubmit)="register()">
+        <mat-form-field class="full-width" appearance="outline">
+          <mat-label>Username</mat-label>
+          <input type="text" matInput formControlName="username" autocomplete="username" />
+          @if (validateForm.controls.username.hasError('minlength')) {
+            <mat-error>Username must be at least 3 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width" appearance="outline">
+          <mat-label>Password</mat-label>
+          <input type="password" matInput formControlName="password" autocomplete="new-password" />
+          @if (validateForm.controls.password.hasError('minlength')) {
+            <mat-error>Password must be at least 8 characters</mat-error>
+          }
+        </mat-form-field>
+
+        @if (errorMessage) {
+          <div class="error-message" role="alert">{{ errorMessage }}</div>
+        }
+
+        <div class="text-center">
+          <button
+            mat-raised-button
+            color="accent"
+            type="submit"
+            [disabled]="validateForm.invalid || isSubmitting"
+          >
+            {{ isSubmitting ? 'CREATING...' : 'CREATE ACCOUNT' }}
+          </button>
+          <button
+            mat-raised-button
+            color="warn"
+            type="button"
+            (click)="reset()"
+            style="margin-left: 10px"
+          >
+            RESET
+          </button>
+        </div>
+      </form>
+
+      <p class="text-center mt">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
